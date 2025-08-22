@@ -1,0 +1,384 @@
+{
+	"info": {
+		"_postman_id": "3fda9498-f0c1-4371-83d3-c2531fa3cb96",
+		"name": "Laravel Auth Challenge",
+		"description": "Postman collection to test Magic Link and OTP Auth flows",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "40350948"
+	},
+	"item": [
+		{
+			"name": "Invite User",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"first_name\": \"Mohsin\",\n    \"last_name\": \"Shaikh\",\n    \"email\": \"mohsinshaikh1104@gmail.com\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/invite",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"invite"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get User Details by Magic Link",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/magic-link/user?token=kkHzQhvjJWj4Njl61l2dinGIgeLJVnBfOtQUDN1hqA2BH2EMt0Fk1hyqEBLnKs3O",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"magic-link",
+						"user"
+					],
+					"query": [
+						{
+							"key": "token",
+							"value": "kkHzQhvjJWj4Njl61l2dinGIgeLJVnBfOtQUDN1hqA2BH2EMt0Fk1hyqEBLnKs3O"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Save User Profile",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer 1|mJmh7sZuzE9JTEKf9ac21Xoqere6agEbSUXCbmAJebeab702",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"password\": \"Password123\",\n    \"dob\": \"1990-05-10\",\n    \"contact_number\": \"1234567899\",\n    \"confirmation_flag\": true\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/user/profile",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"user",
+						"profile"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Wellness Interests",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer 2|c6JW0ldS6FZ1Yu7ufPyUFOU0omtXu5TOK3OYpTWxac02923b",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/wellness-interests",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"wellness-interests"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Save Wellness Interests",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer 1|mJmh7sZuzE9JTEKf9ac21Xoqere6agEbSUXCbmAJebeab702",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"interest_ids\": [1, 2, 3]\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/wellness-interests?",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"wellness-interests"
+					],
+					"query": [
+						{
+							"key": "",
+							"value": null
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Wellbeing Pillars",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer 1|mJmh7sZuzE9JTEKf9ac21Xoqere6agEbSUXCbmAJebeab702",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/wellbeing-pillars",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"wellbeing-pillars"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Save Wellbeing Pillars",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer 1|mJmh7sZuzE9JTEKf9ac21Xoqere6agEbSUXCbmAJebeab702",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"pillar_ids\": [1, 2, 3]\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/wellbeing-pillars",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"wellbeing-pillars"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Verify Email (OTP Flow)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/verify-email?email=john@example.com",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"verify-email"
+					],
+					"query": [
+						{
+							"key": "email",
+							"value": "john@example.com"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Send OTP",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/send-otp?email=john@example.com",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"send-otp"
+					],
+					"query": [
+						{
+							"key": "email",
+							"value": "john@example.com"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Verify OTP",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/verify-otp?email=john@example.com&otp={{otp_code}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"verify-otp"
+					],
+					"query": [
+						{
+							"key": "email",
+							"value": "john@example.com"
+						},
+						{
+							"key": "otp",
+							"value": "{{otp_code}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "login",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"email\": \"john.doe@example.com\",\r\n    \"password\": \"Password@123\"\r\n\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/login",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "logout",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer 2|c6JW0ldS6FZ1Yu7ufPyUFOU0omtXu5TOK3OYpTWxac02923b",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"email\": \"john.doe@example.com\",\r\n    \"password\": \"Password@123\"\r\n\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/logout",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"logout"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://127.0.0.1:8000"
+		},
+		{
+			"key": "magic_token",
+			"value": ""
+		},
+		{
+			"key": "otp_code",
+			"value": ""
+		}
+	]
+}

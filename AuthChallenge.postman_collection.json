@@ -1,0 +1,128 @@
+{
+  "info": {
+    "name": "Laravel Auth Challenge",
+    "_postman_id": "abcd1234-5678-90ef-ghij-klmnopqrstuv",
+    "description": "Postman collection to test Magic Link and OTP Auth flows",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Invite User",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{base_url}}/api/invite", "host": ["{{base_url}}"], "path": ["api", "invite"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"first_name\": \"John\",\n    \"last_name\": \"Doe\",\n    \"email\": \"john@example.com\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Get User Details by Magic Link",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/magic-link/user?token={{magic_token}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "magic-link", "user"],
+          "query": [{ "key": "token", "value": "{{magic_token}}" }]
+        }
+      }
+    },
+    {
+      "name": "Save User Profile",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{base_url}}/api/user/profile", "host": ["{{base_url}}"], "path": ["api", "user", "profile"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"password\": \"Password123\",\n    \"dob\": \"1990-05-10\",\n    \"contact_number\": \"1234567890\",\n    \"confirmation_flag\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Wellness Interests",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/api/wellness-interests", "host": ["{{base_url}}"], "path": ["api", "wellness-interests"] }
+      }
+    },
+    {
+      "name": "Save Wellness Interests",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{base_url}}/api/wellness-interests", "host": ["{{base_url}}"], "path": ["api", "wellness-interests"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"interest_ids\": [1, 2, 3]\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Wellbeing Pillars",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/api/wellbeing-pillars", "host": ["{{base_url}}"], "path": ["api", "wellbeing-pillars"] }
+      }
+    },
+    {
+      "name": "Save Wellbeing Pillars",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{base_url}}/api/wellbeing-pillars", "host": ["{{base_url}}"], "path": ["api", "wellbeing-pillars"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"pillar_ids\": [1, 2, 3]\n}"
+        }
+      }
+    },
+    {
+      "name": "Verify Email (OTP Flow)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/verify-email?email=john@example.com",
+          "host": ["{{base_url}}"],
+          "path": ["api", "verify-email"],
+          "query": [{ "key": "email", "value": "john@example.com" }]
+        }
+      }
+    },
+    {
+      "name": "Send OTP",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/send-otp?email=john@example.com",
+          "host": ["{{base_url}}"],
+          "path": ["api", "send-otp"],
+          "query": [{ "key": "email", "value": "john@example.com" }]
+        }
+      }
+    },
+    {
+      "name": "Verify OTP",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/verify-otp?email=john@example.com&otp={{otp_code}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "verify-otp"],
+          "query": [
+            { "key": "email", "value": "john@example.com" },
+            { "key": "otp", "value": "{{otp_code}}" }
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000" },
+    { "key": "magic_token", "value": "" },
+    { "key": "otp_code", "value": "" }
+  ]
+}
