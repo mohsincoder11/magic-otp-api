@@ -163,6 +163,7 @@ php artisan test
 * Faker (seeded data)
 * Str::random for token generation
 
+
 ---
 
 ## Screenshots / Loom Video
